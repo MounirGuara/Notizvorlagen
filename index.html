@@ -3,56 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>📝CopyPaste</title>
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>">
 
 <style>
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f6f9;
-    padding: 30px;
-    margin: 0;
+body{
+font-family:Arial,sans-serif;
+background:#f4f6f9;
+padding:30px;
 }
 
-h1 {
-    margin-bottom: 20px;
+h1{
+margin-bottom:20px;
 }
 
-input {
-    padding: 10px;
-    width: 250px;
-    max-width: 100%;
-    box-sizing: border-box;
-    margin: 10px 10px 20px 0;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+input{
+padding:10px;
+width:250px;
+margin:10px 10px 20px 0;
+border:1px solid #ccc;
+border-radius:5px;
 }
 
-.cards {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
+.cards{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
 }
 
-.card {
-    background: white;
-    border-radius: 10px;
-    padding: 20px;
-    width: 320px;
-    max-width: 100%;
-    box-sizing: border-box;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+.card{
+background:white;
+border-radius:10px;
+padding:20px;
+width:320px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
 }
 
-.card h3 {
-    margin-top: 0;
+.card h3{
+margin-top:0;
 }
-
+    
 /* Logo oben rechts */
-
 .header {
     position: relative;
     width: 100%;
@@ -70,7 +62,9 @@ input {
     opacity: 0.5;
     pointer-events: none;
     z-index: 0;
-    filter: drop-shadow(4px 4px 6px rgba(0,0,0,0.3));
+
+    /* Dezenter Schatten */
+    filter: drop-shadow(4px 4px 6px rgba(0, 0, 0, 0.3));
 }
 
 .header h1 {
@@ -79,47 +73,24 @@ input {
     margin: 0;
 }
 
-.template {
-    min-height: 170px;
-    white-space: pre-line;
-    overflow-wrap: anywhere;
+.template{
+min-height:170px;
+white-space:pre-line;
 }
 
-button {
-    background: #1570ef;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 15px;
+button{
+background:#1570ef;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+margin-top:15px;
 }
 
-button:hover {
-    background: #0d5fd3;
+button:hover{
+background:#0d5fd3;
 }
-
-button:focus-visible {
-    outline: 3px solid #173b70;
-    outline-offset: 2px;
-}
-
-.status {
-    margin-top: 15px;
-    font-weight: bold;
-    color: #147d45;
-}
-
-@media (max-width: 600px) {
-    body {
-        padding: 10px;
-    }
-
-    .card {
-        width: 100%;
-    }
-}
-
 </style>
 </head>
 
@@ -130,9 +101,150 @@ button:focus-visible {
     <img src="Designer.png" alt="Logo" class="logo">
 </div>
 
-<input id="Name" placeholder="Name" aria-label="Name">
-<input id="Abteilung" placeholder="Abteilung" aria-label="Abteilung">
+<input id="Name" placeholder="Name">
+<input id="Abteilung" placeholder="Abteilung">
 
 <div class="cards">
 
-   
+<div class="card">
+<h3>❌ Nicht erreicht</h3>
+<div class="template" id="t1"></div>
+<button onclick="copyTemplate('t1')">Copy</button>
+</div>
+
+  <div class="card">
+<h3>❌ Mehrfach nicht erreicht</h3>
+<div class="template" id="t2"></div>
+<button onclick="copyTemplate('t2')">Copy</button>
+</div>
+
+<div class="card">
+<h3>⛔Will nicht mehr angerufen werden</h3>
+<div class="template" id="t3"></div>
+<button onclick="copyTemplate('t3')">Copy</button>
+</div>
+
+<div class="card">
+<h3>⛔Hat sich anderweitig entschieden</h3>
+<div class="template" id="t4"></div>
+<button onclick="copyTemplate('t4')">Copy</button>
+</div>
+
+<div class="card">
+<h3>🗒️ Interne Notiz</h3>
+<div class="template" id="t5"></div>
+<button onclick="copyTemplate('t5')">Copy</button>
+</div>
+
+</div>
+
+<script>
+
+function currentDateTime() {
+const now = new Date();
+
+const date = now.toLocaleDateString('de-DE');
+const time = now.toLocaleTimeString('de-DE',{
+hour:'2-digit',
+minute:'2-digit'
+});
+
+return `${date}, ${time}`;
+}
+
+function updateTemplates(){
+
+const Name=document.getElementById('Name').value;
+const Abteilung=document.getElementById('Abteilung').value;
+
+document.getElementById('t1').innerHTML =
+`${Name} ${Abteilung}<br>${currentDateTime()}<br><br><span style="font-weight:bold; white-space:nowrap;">❌ Nicht erreicht</span>`;
+
+  document.getElementById('t2').innerHTML =
+`${Name} ${Abteilung} ${currentDateTime()} 
+<strong> ⛔Mehrfach nicht erreicht </strong>`;
+  
+document.getElementById('t3').innerHTML =
+`${Name} ${Abteilung} ${currentDateTime()}
+<strong> ⛔Will nicht mehr angerufen werden </strong>`;
+
+document.getElementById('t4').innerHTML =
+`${Name} ${Abteilung} ${currentDateTime()}
+<strong>⛔Hat sich anderweitig entschieden </strong>`;
+
+document.getElementById('t5').innerHTML =
+`${Name} ${Abteilung} ${currentDateTime()}
+<strong> ℹ️Notiz: </strong>`;
+}
+
+async function copyTemplate(id) {
+
+    const element = document.getElementById(id);
+    if (!element) return;
+
+    const Name = document.getElementById('Name').value.trim();
+    const Abteilung = document.getElementById('Abteilung').value.trim();
+    const name = `${Name} ${Abteilung}`.trim();
+    const timestamp = currentDateTime();
+
+    const kommentare = {
+        t1: '❌ Nicht erreicht',
+        t2: '⛔ Mehrfach nicht erreicht',
+        t3: '⛔ Will nicht mehr angerufen werden',
+        t4: '⛔ Hat sich anderweitig entschieden',
+        t5: 'ℹ️ Notiz:'
+    };
+
+    const kommentar = kommentare[id];
+    if (!kommentar) return;
+
+    const kopfzeile = `${name} ${timestamp}`.trim();
+
+    let text;
+    let html;
+
+    if (id === 't1') {
+
+        // Ausnahme: Alles auf EINER Zeile, nicht fett
+        text = `${kopfzeile} ${kommentar}`;
+        html = text;
+
+    } else {
+
+        // Alle anderen: Kommentar in neuer Zeile und fett
+  text = `${kopfzeile}\n${kommentar}`;
+
+html = `<div>${kopfzeile}<br><strong>${kommentar}</strong></div>`;
+    }
+
+    try {
+        await navigator.clipboard.write([
+            new ClipboardItem({
+                "text/html": new Blob(
+                    [html],
+                    { type: "text/html" }
+                ),
+                "text/plain": new Blob(
+                    [text],
+                    { type: "text/plain" }
+                )
+            })
+        ]);
+    } catch (err) {
+        try {
+            await navigator.clipboard.writeText(text);
+        } catch (error) {
+            console.error("Kopieren fehlgeschlagen:", error);
+        }
+    }
+}
+
+document.getElementById('Name').addEventListener('input',updateTemplates);
+document.getElementById('Abteilung').addEventListener('input',updateTemplates);
+
+updateTemplates();
+
+</script>
+
+</body>
+</html>
